@@ -1,4 +1,4 @@
-# Real captures: 4D Server 21.0.2 build 21.100711
+# Real captures: 4D 21.2 build 21.100711
 
 Captured on 2026-12-27 from the disposable [reference server](../../../reference_server/README.md) on macOS 27.3.1. The server was configured for Force Login, restricted by default, on plain HTTP port 28080.
 

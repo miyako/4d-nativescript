@@ -1,11 +1,13 @@
 {
   "meta": {
-    "server": "4D Server 21.0.2",
+    "server": "4D 21.2",
     "build": "21.100711",
     "rest": "http://127.0.0.1:28080/rest",
     "project": "ReferenceServer",
     "date": "2026-12-27",
-    "note": "Captured by scripts against the disposable reference server. Credentials redacted; cookies removed."
+    "note": "Captured by scripts against the disposable reference server. Credentials redacted; cookies removed.",
+    "restServerHeader": "4D/21.0.2",
+    "bundleVersion": "21.0.2"
   },
   "captures": [
     {

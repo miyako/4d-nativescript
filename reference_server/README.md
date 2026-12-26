@@ -1,6 +1,6 @@
 # Disposable 4D reference server
 
-This is a **runnable 4D Server project** for local verification of the SDK. It was built, seeded and served on this computer with **4D Server 21.0.2 build 21.100711** on macOS 27.3.1. It is disposable test material: the credentials are public test values, the data is synthetic, and nothing here is a production authentication or sync implementation.
+This is a **runnable 4D Server project** for local verification of the SDK. It was built, seeded and served on this computer with **4D 21.2 (build 21.100711; REST header `4D/21.0.2`)** on macOS 27.3.1. It is disposable test material: the credentials are public test values, the data is synthetic, and nothing here is a production authentication or sync implementation.
 
 The live results are recorded in [the verification report](../docs/verification.md) and the [compatibility ledger](../docs/protocol/compatibility.md).
 

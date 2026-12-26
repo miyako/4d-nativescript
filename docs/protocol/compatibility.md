@@ -5,7 +5,7 @@ This is the source of truth for feature status. Live checks were run against one
 ## Evidence environment for `verified` rows
 
 - SDK version: workspace `0.1.0`
-- 4D version/build: **4D Server 21.0.2, build 21.100711**
+- 4D version/build: **4D 21.2, build 21.100711** (REST header `4D/21.0.2`, bundle version `21.0.2`)
 - Reference project: [reference_server](../../reference_server/README.md), runnable and executed
 - REST settings: standalone HTTP on `127.0.0.1:28080`, Force Login, restricted by default, admin and staff roles
 - Tested host: macOS 27.3.1, Node `v26.13.1`; no iOS/Android device

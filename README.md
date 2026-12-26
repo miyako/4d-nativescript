@@ -2,7 +2,7 @@
 
 A pnpm monorepo implementing the design in [DESIGN.md](DESIGN.md): a protocol-first TypeScript client for 4D REST/ORDA, a NativeScript adapter, an injected-SQLite offline package and a Node-only catalog code generator.
 
-> **Verification status.** The unit suite runs against fake transports and SQLite. The reference project has also been run against **4D Server 21.0.2 build 21.100711** on macOS 27.3.1, with a live probe covering authentication, queries, CRUD, functions, entity sets, image transfer and offline outbox replay. NativeScript devices remain untested. See the [verification report](docs/verification.md), the [compatibility ledger](docs/protocol/compatibility.md) and the [reference server](reference_server/README.md).
+> **Verification status.** The unit suite runs against fake transports and SQLite. The reference project has also been run against **4D 21.2 (build 21.100711; REST header `4D/21.0.2`)** on macOS 27.3.1, with a live probe covering authentication, queries, CRUD, functions, entity sets, image transfer and offline outbox replay. NativeScript devices remain untested. See the [verification report](docs/verification.md), the [compatibility ledger](docs/protocol/compatibility.md) and the [reference server](reference_server/README.md).
 
 ## Packages
 

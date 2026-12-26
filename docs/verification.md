@@ -4,7 +4,7 @@ Date: 2026-12-27 (Asia/Tokyo). Host: macOS 27.3.1. Node: v26.13.1. Repository co
 
 ## Server under test
 
-- Product: 4D Server 21.0.2, build 21.100711
+- Installed application: **4D 21.2**, build **21.100711**; bundle `CFBundleVersion` 21.0.2; REST Server header `4D/21.0.2`
 - Project: [reference_server/Project/ReferenceServer.4DProject](../reference_server/Project/ReferenceServer.4DProject)
 - Data: generated with `--create-data`, synthetic seed
 - Transport: plain HTTP on localhost, port `28080`
