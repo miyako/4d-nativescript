@@ -17,7 +17,7 @@ const page = await client
 
 `$params` are serialized positionally as JSON. Numeric/computed placeholders are supported by the server; named `param()` values are sent as a JSON object. Filter syntax is passed through and is not parsed by the SDK.
 
-`selection.count`, `sent`, `first` and `entities` are available. Use `selection.pages({ pageSize })` or a query `.pages()` for async iteration. `openEntitySet()` handles 4D's server-side entity-set lifecycle; release tries the modern POST endpoint and falls back to the legacy GET only on not-found.
+`selection.count`, `sent`, `first` and `entities` are available. Use `selection.pages({ pageSize })` or a query `.pages()` for async iteration. `openEntitySet()` handles 4D's server-side entity-set lifecycle. Release uses the global endpoint `POST /rest/$entityset/$release` with the entity-set identifier in the request body; if that endpoint is not found, it falls back to the legacy GET form.
 
 ## Entity semantics
 

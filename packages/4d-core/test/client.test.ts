@@ -113,6 +113,8 @@ describe("core client vertical slice", () => {
         });
       }
       if (request.method === "POST" && url.pathname.endsWith("/$release")) {
+        expect(url.pathname).toBe("/rest/$entityset/$release");
+        expect(JSON.parse(String(request.body))).toEqual(["abc"]);
         return jsonResponse({ __ERROR: { code: 1542, message: "not found" } }, 404);
       }
       if (request.method === "GET" && url.searchParams.get("$method") === "release") {
@@ -127,6 +129,7 @@ describe("core client vertical slice", () => {
     const releaseCalls = transport.requests.filter((request) => request.url.includes("release"));
     expect(releaseCalls).toHaveLength(2);
     expect(releaseCalls[0]?.method).toBe("POST");
+    expect(new URL(releaseCalls[0]!.url).pathname).toBe("/rest/$entityset/$release");
     expect(releaseCalls[1]?.method).toBe("GET");
   });
 

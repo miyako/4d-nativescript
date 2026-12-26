@@ -5,7 +5,7 @@
   "requests": [
     { "method": "GET", "path": "/rest/Customer", "query": { "$method": "entityset", "$top": "2" } },
     { "method": "GET", "path": "/rest/Customer/$entityset/abc", "query": { "$top": "2", "$skip": "0" } },
-    { "method": "POST", "path": "/rest/Customer/$entityset/$release", "body": ["abc"] }
+    { "method": "POST", "path": "/rest/$entityset/$release", "body": ["abc"] }
   ],
   "responses": [
     { "status": 200, "body": { "data": [], "__COUNT": 0, "__ENTITYSET": "https://host/rest/Customer/$entityset/abc" } },

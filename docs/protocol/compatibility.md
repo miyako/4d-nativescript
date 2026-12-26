@@ -26,7 +26,7 @@ This is the source of truth for feature status. **No row is `verified`**: this w
 | Query filters, `$params`, attributes, order, top/skip | provisional | DataClass/query builder | `query.json` | `client.test.ts` | Complex filters and server placeholders need live verification |
 | Entity create/update/delete with `__KEY`/`__STAMP` | provisional | ORDA entities | `entity-crud.json` | `client.test.ts` | Server error codes not captured |
 | Stale-stamp conflict | provisional | error mapping | `conflict-stale-stamp.json` | `error-mapping.test.ts`, `client.test.ts` | Code 2016 is provisional until verified |
-| Entity-set create/page/release | provisional | core entity set | `entity-set.json` | `client.test.ts` | TTL and legacy fallback unverified live |
+| Entity-set create/page/release | provisional | core entity set | `entity-set.json` | `client.test.ts` | Release is `POST /rest/$entityset/$release` with the identifier in the body; TTL and legacy fallback unverified live |
 | Functions at datastore/DataClass/entity/singleton scopes | provisional | function invoker | `functions.json` | `client.test.ts` (dataclass) | Other scopes and server allowlists not live-tested |
 | Selection-scope functions | unverified | function invoker | `functions.json` | none | Requires an entity set |
 | Relations and `$expand` | unverified | ORDA entities | none | none | Requires verified server relation metadata |

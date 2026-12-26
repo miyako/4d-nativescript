@@ -128,8 +128,9 @@ export class UriBuilder {
     return this.segmentPath(name, "$entityset", id);
   }
 
-  entitySetRelease(name: string): string {
-    return this.segmentPath(name, "$entityset", "$release");
+  entitySetRelease(): string {
+    // The endpoint is global; the entity-set identifier is sent in the body.
+    return this.segmentPath("$entityset", "$release");
   }
 
   entitySetFunction(name: string, id: string, functionName: string): string {

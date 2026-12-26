@@ -82,7 +82,7 @@ export class FourDEntitySet<T extends object> implements EntitySet<T> {
     if (this.released) return;
     const operation = `entitySet.release:${this.dataClass}:${this.setKey()}`;
     try {
-      await this.requester.request("POST", this.requester.uri.entitySetRelease(this.dataClass), {
+      await this.requester.request("POST", this.requester.uri.entitySetRelease(), {
         body: [this.setKey()],
         operation,
       });
