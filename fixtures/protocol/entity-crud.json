@@ -1,0 +1,15 @@
+{
+  "name": "entity-crud",
+  "status": "provisional",
+  "source": "synthetic",
+  "requests": [
+    { "method": "POST", "path": "/rest/Customer?$method=update", "body": { "name": "Ada" } },
+    { "method": "POST", "path": "/rest/Customer?$method=update", "body": { "__KEY": "1", "__STAMP": 1, "name": "Grace" } },
+    { "method": "POST", "path": "/rest/Customer?$method=delete", "body": { "__KEY": "1", "__STAMP": 2 } }
+  ],
+  "responses": [
+    { "status": 200, "body": { "__KEY": "1", "__STAMP": 1, "name": "Ada" } },
+    { "status": 200, "body": { "__KEY": "1", "__STAMP": 2, "name": "Grace" } },
+    { "status": 200, "body": { "ok": true } }
+  ]
+}

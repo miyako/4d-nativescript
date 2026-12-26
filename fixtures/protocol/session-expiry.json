@@ -1,0 +1,10 @@
+{
+  "name": "session-expiry",
+  "status": "provisional",
+  "source": "synthetic",
+  "flow": [
+    { "request": { "method": "GET", "path": "/rest/Customer" }, "response": { "status": 401, "body": { "__ERROR": { "code": 1024, "message": "Session expired" } } } },
+    { "request": { "method": "POST", "path": "/rest/$catalog/authentify", "body": ["credentials"] }, "response": { "status": 200, "body": { "result": true } } },
+    { "request": { "method": "GET", "path": "/rest/Customer" }, "response": { "status": 200, "body": { "data": [] } } }
+  ]
+}

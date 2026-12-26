@@ -1,0 +1,14 @@
+{
+  "name": "catalog-all",
+  "status": "provisional",
+  "source": "synthetic",
+  "request": { "method": "GET", "path": "/rest/$catalog/$all" },
+  "response": {
+    "status": 200,
+    "body": {
+      "uniqId": "sample-retail",
+      "version": "20.6.0",
+      "dataclasses": [{ "name": "Customer", "attributes": [{ "name": "ID", "type": "string", "primaryKey": true }] }]
+    }
+  }
+}

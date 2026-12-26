@@ -1,0 +1,7 @@
+{
+  "name": "upload",
+  "status": "provisional",
+  "source": "synthetic",
+  "request": { "method": "POST", "path": "/rest/$upload", "contentType": "multipart/form-data" },
+  "response": { "status": 200, "body": { "result": { "__KEY": "file-1", "uri": "/rest/$upload/file-1" } } }
+}

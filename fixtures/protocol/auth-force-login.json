@@ -1,0 +1,15 @@
+{
+  "name": "auth-force-login",
+  "status": "provisional",
+  "source": "synthetic",
+  "request": {
+    "method": "POST",
+    "path": "/rest/$catalog/authentify",
+    "body": [{ "name": "ada", "password": "REDACTED" }]
+  },
+  "response": {
+    "status": 200,
+    "headers": { "set-cookie": "session-4D=REDACTED; Path=/rest; Secure; HttpOnly" },
+    "body": { "result": { "success": true, "userId": "ada" } }
+  }
+}

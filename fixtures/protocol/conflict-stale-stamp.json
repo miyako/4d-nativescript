@@ -1,0 +1,14 @@
+{
+  "name": "conflict-stale-stamp",
+  "status": "provisional",
+  "source": "synthetic",
+  "request": {
+    "method": "POST",
+    "path": "/rest/Customer?$method=update",
+    "body": { "__KEY": "1", "__STAMP": 1, "name": "local" }
+  },
+  "response": {
+    "status": 409,
+    "body": { "__ERROR": { "code": 2016, "message": "Stamp does not match" } }
+  }
+}

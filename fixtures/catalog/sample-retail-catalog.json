@@ -1,0 +1,53 @@
+{
+  "uniqId": "sample-retail",
+  "version": "20.6.0",
+  "dataclasses": [
+    {
+      "name": "Customer",
+      "attributes": [
+        { "name": "ID", "type": "string", "primaryKey": true, "required": true },
+        { "name": "name", "type": "string", "required": true },
+        { "name": "active", "type": "bool" },
+        { "name": "createdAt", "type": "date" },
+        { "name": "lifetime", "type": "long64" },
+        { "name": "photo", "type": "image" },
+        {
+          "name": "orders",
+          "type": "relatedEntities",
+          "kind": "relatedEntities",
+          "relatedDataClass": "Order"
+        },
+        {
+          "name": "favouriteOrder",
+          "type": "relatedEntity",
+          "kind": "relatedEntity",
+          "relatedDataClass": "Order"
+        },
+        { "name": "Mystery", "type": "vendor-specific-type" }
+      ]
+    },
+    {
+      "name": "Order",
+      "attributes": [
+        { "name": "ID", "type": "uuid", "primaryKey": true, "required": true },
+        { "name": "total", "type": "number" },
+        {
+          "name": "customer",
+          "type": "relatedEntity",
+          "kind": "relatedEntity",
+          "relatedDataClass": "Customer"
+        },
+        { "name": "placedAt", "type": "date" }
+      ]
+    }
+  ],
+  "singletons": [
+    {
+      "name": "Settings",
+      "attributes": [
+        { "name": "currency", "type": "string" },
+        { "name": "updatedAt", "type": "date" }
+      ]
+    }
+  ]
+}

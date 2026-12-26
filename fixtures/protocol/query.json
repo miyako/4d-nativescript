@@ -1,0 +1,14 @@
+{
+  "name": "query",
+  "status": "provisional",
+  "source": "synthetic",
+  "request": {
+    "method": "GET",
+    "path": "/rest/Customer",
+    "query": { "$filter": "active = :1", "$params": "[true]", "$attributes": "ID,name", "$orderby": "name", "$top": "25", "$skip": "0" }
+  },
+  "response": {
+    "status": 200,
+    "body": { "data": [{ "__KEY": "1", "__STAMP": 3, "name": "Ada" }], "__COUNT": 1, "__SENT": 1, "__FIRST": 0 }
+  }
+}

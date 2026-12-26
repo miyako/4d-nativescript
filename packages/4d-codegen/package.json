@@ -1,0 +1,30 @@
+{
+  "name": "@miyako/4d-codegen",
+  "version": "0.1.0",
+  "description": "Node CLI that generates typed clients from a 4D catalog and developer manifest",
+  "type": "module",
+  "license": "MIT",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "bin": {
+    "4d-codegen": "./dist/cli.js"
+  },
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "files": ["dist", "README.md", "templates"],
+  "sideEffects": false,
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit"
+  },
+  "dependencies": {
+    "@miyako/4d-core": "workspace:*"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "name": "auth-refused",
+  "status": "provisional",
+  "source": "synthetic",
+  "request": { "method": "POST", "path": "/rest/$catalog/authentify", "body": ["bad"] },
+  "response": { "status": 200, "body": { "result": { "success": false } } }
+}

@@ -1,0 +1,10 @@
+{
+  "name": "seed",
+  "status": "provisional",
+  "source": "synthetic",
+  "version": 1,
+  "generatedBy": "@miyako/4d-codegen",
+  "catalogHash": "example",
+  "exportedAt": "2026-01-01T00:00:00.000Z",
+  "scopes": [{ "name": "customers", "dataClass": "Customer", "items": [{ "__KEY": "1", "__STAMP": 1, "name": "Ada" }] }]
+}

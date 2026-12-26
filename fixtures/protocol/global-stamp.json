@@ -1,0 +1,14 @@
+{
+  "name": "global-stamp-sync",
+  "status": "provisional",
+  "source": "synthetic",
+  "note": "Only meaningful if the target server component supplies these fields. The SDK does not infer them.",
+  "response": {
+    "status": 200,
+    "body": {
+      "data": [{ "__KEY": "1", "__STAMP": 2, "__GlobalStamp": 7, "name": "Ada" }],
+      "__GlobalStamp": 7,
+      "__DeletedRecords": []
+    }
+  }
+}

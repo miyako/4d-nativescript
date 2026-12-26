@@ -1,0 +1,32 @@
+{
+  "name": "@miyako/4d-offline",
+  "version": "0.1.0",
+  "description": "SQLite-backed cache, outbox and synchronization for @miyako/4d-core",
+  "type": "module",
+  "license": "MIT",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./node": {
+      "types": "./dist/drivers/node-sqlite.d.ts",
+      "import": "./dist/drivers/node-sqlite.js"
+    }
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "migrations"
+  ],
+  "sideEffects": false,
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit"
+  },
+  "dependencies": {
+    "@miyako/4d-core": "workspace:*"
+  }
+}

@@ -1,0 +1,10 @@
+node_modules/
+dist/
+build/
+coverage/
+*.tsbuildinfo
+.DS_Store
+reference_server/Data/
+reference_server/userPreferences.*/
+reference_server/Project/DerivedData/
+*.log

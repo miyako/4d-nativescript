@@ -1,0 +1,13 @@
+{
+  "name": "functions",
+  "status": "provisional",
+  "source": "synthetic",
+  "calls": [
+    { "scope": "datastore", "method": "POST", "path": "/rest/$catalog/rebuildDashboard", "body": [1] },
+    { "scope": "dataclass", "method": "POST", "path": "/rest/Customer/recalculate", "body": [] },
+    { "scope": "entity", "method": "POST", "path": "/rest/Customer(1)/recalc", "body": [10] },
+    { "scope": "singleton", "method": "POST", "path": "/rest/Settings/reload", "body": [] },
+    { "scope": "selection", "method": "POST", "path": "/rest/Customer/$entityset/abc/rank", "body": [5] }
+  ],
+  "response": { "status": 200, "body": { "result": 42 } }
+}

@@ -1,0 +1,37 @@
+{
+  "name": "nativescript-4d",
+  "version": "0.1.0",
+  "description": "NativeScript transport, storage and lifecycle integration for the 4D REST/ORDA SDK",
+  "type": "module",
+  "license": "MIT",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "files": ["dist", "README.md"],
+  "sideEffects": false,
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit"
+  },
+  "dependencies": {
+    "@miyako/4d-core": "workspace:*"
+  },
+  "peerDependencies": {
+    "@nativescript/core": ">=8.0.0",
+    "@nativescript/secure-storage": ">=4.0.0"
+  },
+  "peerDependenciesMeta": {
+    "@nativescript/secure-storage": {
+      "optional": true
+    }
+  },
+  "devDependencies": {
+    "@nativescript/core": "9.2.2",
+    "@nativescript/secure-storage": "4.0.2"
+  }
+}
