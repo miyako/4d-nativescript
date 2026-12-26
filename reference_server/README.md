@@ -1,44 +1,89 @@
 # Disposable 4D reference server
 
-This directory is a **not-yet-executed skeleton** for a disposable REST server. It exists so protocol assumptions can be promoted from `provisional` to `verified`. It is not evidence that the SDK works against 4D.
+This is a **runnable 4D Server project** for local verification of the SDK. It was built, seeded and served on this computer with **4D Server 21.0.2 build 21.100711** on macOS 27.3.1. It is disposable test material: the credentials are public test values, the data is synthetic, and nothing here is a production authentication or sync implementation.
 
-## Required server setup
+The live results are recorded in [the verification report](../docs/verification.md) and the [compatibility ledger](../docs/protocol/compatibility.md).
 
-1. Create a 4D project using a supported 4D version and enable REST access for the data store.
-2. Create the sample data classes `Customer`, `Order` and singleton `Settings` (or import a structure matching [the catalog fixture](../fixtures/catalog/sample-retail-catalog.json)).
-3. Add entity/data-class attributes such as `Customer.name`, `Customer.active`, `Customer.createdAt`, `Customer.lifetime`, `Order.total`, and relation fields. Record the actual metadata in `fixtures/protocol/catalog-all.json`.
-4. Enable the server's Force Login policy for `authentify` testing. Put the sample class functions in `Project/Sources/Classes/` and expose them to REST as required by your 4D version.
-5. Configure a test account and a disposable database. Never run this server against production data.
+## Contents
 
-The checked-in `DataStore.4dm` and `Customer.4dm` are illustrative skeletons. The `authentify` sample accepts non-empty credentials to make a local smoke run easy; **do not deploy it as an authentication policy**. Replace it with your real authentication and privilege checks.
+- `Project/ReferenceServer.4DProject` — 4D project metadata
+- `Project/Sources/catalog.4DCatalog` — four ORDA tables: `Employees`, `Departments`, `Users`, `MobileMutations`, each with an autosequence numeric primary key
+- `Project/Sources/Classes/DataStore.4dm` — exposed `authentify`, CLI capability and starter push/pull datastore functions. `authentify` accepts the SDK's `name` credential field and establishes role privileges.
+- `Project/Sources/Classes/Employees.4dm` — `mobileSearch` dataclass function
+- `Project/Sources/Classes/EmployeesEntity.4dm` — `touch` entity function
+- `Project/Sources/methods/boot.4dm` — seeds an empty data file, then starts the standalone web server
+- `Project/Sources/methods/seed.4dm` — deterministic employee, department and user seed
+- `Project/Sources/DatabaseMethods/onServerStartup.4dm` — 4D Server startup hook calling `boot`
+- `Project/Sources/roles.json` — force-login and role-based write restrictions
+- `Project/Sources/settings.4DSettings` — standalone HTTP server and REST settings on port `28080`
 
-## Manual test sequence
+Runtime-generated `Data/`, `userPreferences.*/`, `Project/DerivedData/` and `WebFolder/` are ignored and can be recreated.
 
-1. Start 4D Server and confirm `GET /rest/$catalog/$all` returns the sample metadata.
-2. Run the core's reference integration test (to be added when a server URL is available) with:
+## Launch
 
-   ```bash
-   FOURD_URL=http://127.0.0.1:8044 \
-   FOURD_USERNAME=developer \
-   FOURD_PASSWORD=... \
-   pnpm vitest run packages/4d-core/test/reference.test.ts
-   ```
+From this directory:
 
-   That file is intentionally absent until real captures exist. Do not copy synthetic fixtures into a `verified` ledger row.
-3. Exercise guest access, successful/refused login, session expiry, each query option, CRUD with stale stamps, every function scope, entity sets, relation access, upload/download and any `__GlobalStamp`/`__DeletedRecords` support individually.
-4. Capture request method/path/query/body and response status/headers/body into `fixtures/protocol/`. Redact cookies and credentials.
-5. Fill the 4D version/build, REST settings, account/privileges, platform and test name in `docs/protocol/compatibility.md`.
-6. Only then change the row to `verified`.
+```bash
+mkdir -p Data
+"/Applications/4D 21.2/4D Server.app/Contents/MacOS/4D Server" \
+  --project "$PWD/Project/ReferenceServer.4DProject" \
+  --data "$PWD/Data/ReferenceServer.4dd" \
+  --create-data --headless
+```
 
-## What is deliberately unverified
+The REST server is reachable at `http://127.0.0.1:28080/rest`. The process is long-running; use a separate terminal for tests. 4D Server runs `On Server Startup`, so no `--startup-method` flag is needed. Use the matching application path for another 4D installation.
 
-- Exact `authentify()` verdict shape and session cookie behavior.
-- Whether error code `2016` identifies a stale stamp in your server version.
-- Entity-set response field names, TTL units and release endpoint behavior.
-- Function exposure rules and request argument order.
-- Upload multipart shape and binary response metadata.
-- Global-stamp/deleted-record support, which requires a server component.
+The local data file is recreatable. If you need a clean seed, stop this server process, remove the `reference_server/Data` directory (verify the path first), and launch again with `--create-data`. Never point this project or the probe at production data.
 
-## Fixtures
+## Probe
 
-`reference_server/fixtures/` is where real captures should be stored before promotion. It is empty by design; current protocol fixtures are synthetic.
+From the repository root, while the server is running:
+
+```bash
+pnpm probe:live
+```
+
+The probe is [scripts/probe-real-fourd.mjs](../scripts/probe-real-fourd.mjs). It creates and removes its own employees and tests:
+
+- Force Login and role identities
+- catalog discovery
+- filtered/ordered queries
+- create, read, update, stale-stamp conflict and delete
+- datastore, DataClass and entity functions
+- entity-set open, page and `POST /rest/$entityset/$release`
+- image upload, attachment and download (PNG signature and dimensions)
+- offline outbox replay with live local-key remapping
+- staff write denial
+
+It prints a JSON summary and ends with `LIVE_4D_PROBE_OK`. Environment overrides are `FOURD_URL`, `FOURD_ADMIN_USERNAME`, `FOURD_ADMIN_PASSWORD`, `FOURD_STAFF_USERNAME` and `FOURD_STAFF_PASSWORD`.
+
+## Disposable accounts and roles
+
+| Username | Password | Role |
+| --- | --- | --- |
+| `admin` | `4d-test-admin-2026` | admin: read, write, execute |
+| `staff` | `4d-test-staff-2026` | staff: read and execute; writes denied |
+
+The passwords are hashed in the seeded database. Replace the accounts and authentication logic before any shared or network-accessible use.
+
+## Verified observations
+
+The probe produced these results on the recorded build:
+
+- stale-stamp writes return HTTP `400`, server code `1263`, mapped to `conflict`
+- deletes/reads after delete return HTTP `404`, code `1542`, mapped to `not-found`
+- staff write denial returns HTTP `401`, code `1559`, mapped to `forbidden`
+- entity-set release succeeds as exactly `POST /rest/$entityset/$release` with HTTP `200`, without the legacy fallback
+- the image upload/download round trip returned a valid 1x1 PNG
+
+Sanitized real exchanges are in [fixtures/protocol/verified-4d-21.2/captures.json](../fixtures/protocol/verified-4d-21.2/captures.json).
+
+## Not verified by this server
+
+- other 4D versions/builds and Windows/Linux servers
+- Directory authentication, custom SSO and session-expiry re-authentication
+- guest access, relations/`$expand`, singleton and selection functions
+- binary (`$binary`) upload and global-stamp/deleted-record sync contracts
+- NativeScript device networking, persistence and lifecycle
+
+The starter push/pull functions return an empty change page; they are not a delta-sync implementation.

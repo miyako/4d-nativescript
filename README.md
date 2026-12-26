@@ -2,7 +2,7 @@
 
 A pnpm monorepo implementing the design in [DESIGN.md](DESIGN.md): a protocol-first TypeScript client for 4D REST/ORDA, a NativeScript adapter, an injected-SQLite offline package and a Node-only catalog code generator.
 
-> **Verification status.** The unit/contract-style test suite runs against fake transports and a real Node SQLite database. A live 4D Server and NativeScript devices are **not** available in this workspace, so no claim in this repository is marked `verified` against a server version. See the [compatibility ledger](docs/protocol/compatibility.md) for the feature-by-feature status and the [reference server](reference_server/README.md) for the setup required to promote entries.
+> **Verification status.** The unit suite runs against fake transports and SQLite. The reference project has also been run against **4D Server 21.0.2 build 21.100711** on macOS 27.3.1, with a live probe covering authentication, queries, CRUD, functions, entity sets, image transfer and offline outbox replay. NativeScript devices remain untested. See the [verification report](docs/verification.md), the [compatibility ledger](docs/protocol/compatibility.md) and the [reference server](reference_server/README.md).
 
 ## Packages
 
@@ -25,6 +25,7 @@ pnpm build
 pnpm test          # build, then all Vitest suites
 pnpm test:unit     # Vitest only; codegen CLI test is skipped until a build exists
 pnpm codegen:demo  # generates build/generated-demo from the synthetic catalog fixture
+pnpm probe:live    # runs the live probe; requires reference_server on port 28080
 ```
 
 CI runs `pnpm typecheck`, `pnpm lint` and `pnpm test` from [.github/workflows/ci.yml](.github/workflows/ci.yml).
@@ -86,13 +87,15 @@ Cookies and session metadata are separate from credentials. Passwords are never 
 - [Errors and troubleshooting](docs/guides/errors.md)
 - [Architecture decisions](docs/architecture/README.md)
 - [Protocol compatibility ledger](docs/protocol/compatibility.md)
+- [Live verification report](docs/verification.md)
 
 ## Repository layout
 
 - `packages/` — the four publishable packages
 - `fixtures/catalog/` — catalog used by codegen tests and the demo
-- `fixtures/protocol/` — synthetic request/response corpus; exact capture is still required
-- `reference_server/` — disposable 4D project skeleton and setup notes
+- `fixtures/protocol/` — synthetic request/response corpus plus verified live captures from 4D Server 21.0.2
+- `reference_server/` — runnable disposable 4D project, seed and launch notes
+- `scripts/probe-real-fourd.mjs` — live integration probe and cleanup
 - `examples/` — vanilla NativeScript example plus optional Angular/Vue sketches
 - `docs/` — user guides, architecture decisions and compatibility records
 

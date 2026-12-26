@@ -1,0 +1,63 @@
+{
+  "forceLogin": true,
+  "restrictedByDefault": true,
+  "privileges": [
+    {
+      "privilege": "mobileRead",
+      "includes": []
+    },
+    {
+      "privilege": "mobileWrite",
+      "includes": [
+        "mobileRead"
+      ]
+    },
+    {
+      "privilege": "mobileExecute",
+      "includes": [
+        "mobileRead"
+      ]
+    }
+  ],
+  "roles": [
+    {
+      "role": "admin",
+      "privileges": [
+        "mobileRead",
+        "mobileWrite",
+        "mobileExecute"
+      ]
+    },
+    {
+      "role": "staff",
+      "privileges": [
+        "mobileRead",
+        "mobileExecute"
+      ]
+    }
+  ],
+  "permissions": {
+    "allowed": [
+      {
+        "applyTo": "ds",
+        "type": "datastore",
+        "read": [
+          "mobileRead"
+        ],
+        "create": [
+          "mobileWrite"
+        ],
+        "update": [
+          "mobileWrite"
+        ],
+        "drop": [
+          "mobileWrite"
+        ],
+        "execute": [
+          "mobileExecute"
+        ],
+        "promote": []
+      }
+    ]
+  }
+}

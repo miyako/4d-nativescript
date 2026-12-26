@@ -16,7 +16,8 @@
     "test:unit": "vitest run",
     "clean": "node scripts/clean.mjs",
     "codegen:demo": "node packages/4d-codegen/dist/cli.js --catalog fixtures/catalog/sample-retail-catalog.json --out build/generated-demo",
-    "ci": "pnpm typecheck && pnpm lint && pnpm test"
+    "ci": "pnpm typecheck && pnpm lint && pnpm test",
+    "probe:live": "pnpm build && node scripts/probe-real-fourd.mjs"
   },
   "devDependencies": {
     "@types/node": "^22.10.2",

@@ -7,7 +7,7 @@
 | `validation` on base URL | Use HTTPS. For local dev pass `allowInsecureHttp: true`; never embed credentials in the URL. |
 | Login throws `auth` | Check `authentify()` success shape, Force Login policy, and whether the account/session is allowed. Credentials are redacted. |
 | `network` with `outcome: "unknown"` on a write | The server may have applied it. Inspect state; for offline rows call `requeueOutbox` after reconciliation. |
-| `conflict` with server code `2016` or similar | Reload, then merge and save with the current stamp. Server-specific codes must come from the reference server. |
+| `conflict` with HTTP 400, server code `1263` in the verified 4D 21.2 project (the mapper also recognizes `2016`) | Reload, then merge and save with the current stamp. Codes vary by server version. |
 | `not-found` | Check data-class/key, deleted records, or REST access. |
 | A function is refused | Add its name to `functionAllowlist` or remove the allowlist; ensure the target scope is explicit. |
 | Cache miss in `cacheOnly` | Prime the cache with `networkFirst`/SWR or `importSeed`, or handle the `offline` error. |

@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?><preferences stamp="21">
+	<com.4d>
+		<deployment><options/></deployment>
+		<general startup_environnement="1"/>
+		<interface><user sdi_application="true" splash_screen="false"/></interface>
+		<compiler><options compilation_path="3"/></compiler>
+		<server><network><options use_legacy_network_layer="false"/><client_server use_encryption="false"/></network></server>
+		<database><misc/></database>
+		<sql>
+			<publication port_number="29912" enable_ssl="false"/>
+		</sql>
+		<web>
+			<standalone_server>
+				<rest launch_at_startup="true"/>
+				<configuration allowHttp="true" allow_ssl="false" port_number="28080" session_mode="1"/>
+			</standalone_server>
+		</web>
+	</com.4d>
+</preferences>

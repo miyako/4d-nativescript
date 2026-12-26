@@ -1,0 +1,1105 @@
+{
+  "meta": {
+    "server": "4D Server 21.0.2",
+    "build": "21.100711",
+    "rest": "http://127.0.0.1:28080/rest",
+    "project": "ReferenceServer",
+    "date": "2026-12-27",
+    "note": "Captured by scripts against the disposable reference server. Credentials redacted; cookies removed."
+  },
+  "captures": [
+    {
+      "at": "2026-12-26T23:06:42.564Z",
+      "request": {
+        "method": "GET",
+        "path": "/rest/$catalog/$all",
+        "query": {},
+        "headers": {
+          "accept": "application/json"
+        }
+      },
+      "response": {
+        "status": 200,
+        "headers": {
+          "4drest-info": "1.1",
+          "accept-ranges": "bytes",
+          "connection": "keep-alive",
+          "content-length": "3817",
+          "content-type": "application/json; charset=UTF-8",
+          "date": "Sat, 26 Dec 2026 23:06:42 GMT",
+          "server": "4D/21.0.2"
+        },
+        "body": {
+          "__UNIQID": "C46B53DF6C684DD28179A9232C6D6AD9",
+          "__BASEID": "89E22F5C02984D07877DA5B1D96A96F1",
+          "__NAME": "ReferenceServer",
+          "properties": {
+            "supportJSONEntityKey": true
+          },
+          "methods": [
+            {
+              "name": "authentify",
+              "applyTo": "dataStore",
+              "scope": "public",
+              "from": "remoteServer",
+              "allowedOnHTTPGET": false,
+              "exposed": true
+            },
+            {
+              "name": "mobileCapabilities",
+              "applyTo": "dataStore",
+              "scope": "public",
+              "from": "remoteServer",
+              "allowedOnHTTPGET": false,
+              "exposed": true
+            },
+            {
+              "name": "pullMobileChanges",
+              "applyTo": "dataStore",
+              "scope": "public",
+              "from": "remoteServer",
+              "allowedOnHTTPGET": false,
+              "exposed": true
+            },
+            {
+              "name": "pushMobileMutations",
+              "applyTo": "dataStore",
+              "scope": "public",
+              "from": "remoteServer",
+              "allowedOnHTTPGET": false,
+              "exposed": true
+            }
+          ],
+          "dataClasses": [
+            {
+              "name": "Employees",
+              "className": "Employees",
+              "collectionName": "EmployeesSelection",
+              "exposed": true,
+              "exposedByDefinition": true,
+              "tableNumber": 1,
+              "scope": "public",
+              "dataURI": "/rest/Employees",
+              "attributes": [
+                {
+                  "name": "ID",
+                  "kind": "storage",
+                  "fieldPos": 1,
+                  "scope": "public",
+                  "exposed": true,
+                  "indexed": true,
+                  "unique": true,
+                  "not_null": true,
+                  "autosequence": true,
+                  "type": "long",
+                  "identifying": true
+                },
+                {
+                  "name": "name",
+                  "kind": "storage",
+                  "fieldPos": 3,
+                  "scope": "public",
+                  "exposed": true,
+                  "type": "string"
+                },
+                {
+                  "name": "email",
+                  "kind": "storage",
+                  "fieldPos": 4,
+                  "scope": "public",
+                  "exposed": true,
+                  "type": "string"
+                },
+                {
+                  "name": "active",
+                  "kind": "storage",
+                  "fieldPos": 5,
+                  "scope": "public",
+                  "exposed": true,
+                  "type": "bool"
+                },
+                {
+                  "name": "departmentID",
+                  "kind": "storage",
+                  "fieldPos": 6,
+                  "scope": "public",
+                  "exposed": true,
+                  "type": "string"
+                },
+                {
+                  "name": "photo",
+                  "kind": "storage",
+                  "fieldPos": 7,
+                  "scope": "public",
+                  "exposed": true,
+                  "type": "image"
+                }
+              ],
+              "methods": [
+                {
+                  "name": "touch",
+                  "applyTo": "entity",
+                  "scope": "public",
+                  "from": "remoteServer",
+                  "allowedOnHTTPGET": false,
+                  "exposed": true
+                },
+                {
+                  "name": "mobileSearch",
+                  "applyTo": "dataClass",
+                  "scope": "public",
+                  "from": "remoteServer",
+                  "allowedOnHTTPGET": false,
+                  "exposed": true
+                }
+              ],
+              "key": [
+                {
+                  "name": "ID"
+                }
+              ]
+            },
+            {
+              "name": "Departments",
+              "className": "Departments",
+              "collectionName": "DepartmentsSelection",
+              "exposed": true,
+              "exposedByDefinition": true,
+              "tableNumber": 2,
+              "scope": "public",
+              "dataURI": "/rest/Departments",
+              "attributes": [
+                {
+                  "name": "ID",
+                  "kind": "storage",
+                  "fieldPos": 1,
+                  "scope": "public",
+                  "exposed": true,
+                  "indexed": true,
+                  "unique": true,
+                  "not_null": true,
+                  "autosequence": true,
+                  "type": "long",
+                  "identifying": true
+                },
+                {
+                  "name": "name",
+                  "kind": "storage",
+                  "fieldPos": 3,
+                  "scope": "public",
+                  "exposed": true,
+                  "type": "string"
+                }
+              ],
+              "key": [
+                {
+                  "name": "ID"
+                }
+              ]
+            },
+            {
+              "name": "Users",
+              "className": "Users",
+              "collectionName": "UsersSelection",
+              "exposed": true,
+              "exposedByDefinition": true,
+              "tableNumber": 3,
+              "scope": "public",
+              "dataURI": "/rest/Users",
+              "attributes": [
+                {
+                  "name": "ID",
+                  "kind": "storage",
+                  "fieldPos": 1,
+                  "scope": "public",
+                  "exposed": true,
+                  "indexed": true,
+                  "unique": true,
+                  "not_null": true,
+                  "autosequence": true,
+                  "type": "long",
+                  "identifying": true
+                },
+                {
+                  "name": "username",
+                  "kind": "storage",
+                  "fieldPos": 3,
+                  "scope": "public",
+                  "exposed": true,
+                  "type": "string"
+                },
+                {
+                  "name": "passwordHash",
+                  "kind": "storage",
+                  "fieldPos": 4,
+                  "scope": "public",
+                  "exposed": true,
+                  "type": "string"
+                },
+                {
+                  "name": "role",
+                  "kind": "storage",
+                  "fieldPos": 5,
+                  "scope": "public",
+                  "exposed": true,
+                  "type": "string"
+                },
+                {
+                  "name": "active",
+                  "kind": "storage",
+                  "fieldPos": 6,
+                  "scope": "public",
+                  "exposed": true,
+                  "type": "bool"
+                }
+              ],
+              "key": [
+                {
+                  "name": "ID"
+                }
+              ]
+            },
+            {
+              "name": "MobileMutations",
+              "className": "MobileMutations",
+              "collectionName": "MobileMutationsSelection",
+              "exposed": true,
+              "exposedByDefinition": true,
+              "tableNumber": 4,
+              "scope": "public",
+              "dataURI": "/rest/MobileMutations",
+              "attributes": [
+                {
+                  "name": "ID",
+                  "kind": "storage",
+                  "fieldPos": 1,
+                  "scope": "public",
+                  "exposed": true,
+                  "indexed": true,
+                  "unique": true,
+                  "not_null": true,
+                  "autosequence": true,
+                  "type": "long",
+                  "identifying": true
+                },
+                {
+                  "name": "mutationId",
+                  "kind": "storage",
+                  "fieldPos": 3,
+                  "scope": "public",
+                  "exposed": true,
+                  "type": "string"
+                },
+                {
+                  "name": "payload",
+                  "kind": "storage",
+                  "fieldPos": 4,
+                  "scope": "public",
+                  "exposed": true,
+                  "type": "string"
+                },
+                {
+                  "name": "status",
+                  "kind": "storage",
+                  "fieldPos": 5,
+                  "scope": "public",
+                  "exposed": true,
+                  "type": "string"
+                }
+              ],
+              "key": [
+                {
+                  "name": "ID"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "at": "2026-12-26T23:06:42.615Z",
+      "request": {
+        "method": "POST",
+        "path": "/rest/$catalog/authentify",
+        "query": {},
+        "headers": {
+          "accept": "application/json",
+          "content-type": "application/json"
+        },
+        "body": [
+          {
+            "name": "admin",
+            "password": "REDACTED"
+          }
+        ]
+      },
+      "response": {
+        "status": 200,
+        "headers": {
+          "4drest-info": "1.1",
+          "accept-ranges": "bytes",
+          "connection": "keep-alive",
+          "content-length": "79",
+          "content-type": "application/json; charset=UTF-8",
+          "date": "Sat, 26 Dec 2026 23:06:42 GMT",
+          "server": "4D/21.0.2"
+        },
+        "body": {
+          "result": {
+            "success": true,
+            "userId": "1",
+            "username": "admin",
+            "privilege": "admin"
+          }
+        }
+      }
+    },
+    {
+      "at": "2026-12-26T23:06:42.617Z",
+      "request": {
+        "method": "GET",
+        "path": "/rest/Employees",
+        "query": {
+          "$filter": "active = true",
+          "$orderby": "name",
+          "$top": "2"
+        },
+        "headers": {
+          "accept": "application/json"
+        }
+      },
+      "response": {
+        "status": 200,
+        "headers": {
+          "4drest-info": "1.1",
+          "accept-ranges": "bytes",
+          "connection": "keep-alive",
+          "content-length": "483",
+          "content-type": "application/json; charset=UTF-8",
+          "date": "Sat, 26 Dec 2026 23:06:42 GMT",
+          "server": "4D/21.0.2"
+        },
+        "body": {
+          "__DATACLASS": "Employees",
+          "__entityModel": "Employees",
+          "__GlobalStamp": 0,
+          "__COUNT": 2,
+          "__FIRST": 0,
+          "__ENTITIES": [
+            {
+              "__KEY": "1",
+              "__TIMESTAMP": "2026-12-26T22:57:18.020Z",
+              "__STAMP": 1,
+              "ID": 1,
+              "name": "Ada Lovelace",
+              "email": "ada@example.test",
+              "active": true,
+              "departmentID": "dept-sales",
+              "photo": null
+            },
+            {
+              "__KEY": "2",
+              "__TIMESTAMP": "2026-12-26T22:57:18.020Z",
+              "__STAMP": 1,
+              "ID": 2,
+              "name": "Grace Hopper",
+              "email": "grace@example.test",
+              "active": true,
+              "departmentID": "dept-support",
+              "photo": null
+            }
+          ],
+          "__SENT": 2
+        }
+      }
+    },
+    {
+      "at": "2026-12-26T23:06:42.619Z",
+      "request": {
+        "method": "POST",
+        "path": "/rest/Employees",
+        "query": {
+          "$method": "update"
+        },
+        "headers": {
+          "accept": "application/json",
+          "content-type": "application/json"
+        },
+        "body": {
+          "name": "Evidence probe",
+          "email": "evidence@example.test",
+          "active": true,
+          "departmentID": "dept-sales"
+        }
+      },
+      "response": {
+        "status": 200,
+        "headers": {
+          "4drest-info": "1.1",
+          "accept-ranges": "bytes",
+          "connection": "keep-alive",
+          "content-length": "219",
+          "content-type": "application/json; charset=UTF-8",
+          "date": "Sat, 26 Dec 2026 23:06:42 GMT",
+          "server": "4D/21.0.2"
+        },
+        "body": {
+          "__STATUS": {
+            "success": true
+          },
+          "__KEY": "11",
+          "__STAMP": 3,
+          "uri": "/rest/Employees[11]",
+          "__TIMESTAMP": "!!2026-12-26!!",
+          "ID": 11,
+          "name": "Evidence probe",
+          "email": "evidence@example.test",
+          "active": true,
+          "departmentID": "dept-sales"
+        }
+      }
+    },
+    {
+      "at": "2026-12-26T23:06:42.620Z",
+      "request": {
+        "method": "GET",
+        "path": "/rest/Employees(11)",
+        "query": {},
+        "headers": {
+          "accept": "application/json"
+        }
+      },
+      "response": {
+        "status": 200,
+        "headers": {
+          "4drest-info": "1.1",
+          "accept-ranges": "bytes",
+          "connection": "keep-alive",
+          "content-length": "240",
+          "content-type": "application/json; charset=UTF-8",
+          "date": "Sat, 26 Dec 2026 23:06:42 GMT",
+          "server": "4D/21.0.2"
+        },
+        "body": {
+          "__entityModel": "Employees",
+          "__DATACLASS": "Employees",
+          "__KEY": "11",
+          "__TIMESTAMP": "2026-12-26T23:06:42.619Z",
+          "__STAMP": 3,
+          "ID": 11,
+          "name": "Evidence probe",
+          "email": "evidence@example.test",
+          "active": true,
+          "departmentID": "dept-sales",
+          "photo": null
+        }
+      }
+    },
+    {
+      "at": "2026-12-26T23:06:42.621Z",
+      "request": {
+        "method": "POST",
+        "path": "/rest/Employees",
+        "query": {
+          "$method": "update"
+        },
+        "headers": {
+          "accept": "application/json",
+          "content-type": "application/json"
+        },
+        "body": {
+          "name": "Evidence probe updated",
+          "__KEY": "11",
+          "__STAMP": 3
+        }
+      },
+      "response": {
+        "status": 200,
+        "headers": {
+          "4drest-info": "1.1",
+          "accept-ranges": "bytes",
+          "connection": "keep-alive",
+          "content-length": "227",
+          "content-type": "application/json; charset=UTF-8",
+          "date": "Sat, 26 Dec 2026 23:06:42 GMT",
+          "server": "4D/21.0.2"
+        },
+        "body": {
+          "__STATUS": {
+            "success": true
+          },
+          "__KEY": "11",
+          "__STAMP": 4,
+          "uri": "/rest/Employees[11]",
+          "__TIMESTAMP": "!!2026-12-26!!",
+          "ID": 11,
+          "name": "Evidence probe updated",
+          "email": "evidence@example.test",
+          "active": true,
+          "departmentID": "dept-sales"
+        }
+      }
+    },
+    {
+      "at": "2026-12-26T23:06:42.624Z",
+      "request": {
+        "method": "POST",
+        "path": "/rest/Employees",
+        "query": {
+          "$method": "update"
+        },
+        "headers": {
+          "accept": "application/json",
+          "content-type": "application/json"
+        },
+        "body": {
+          "name": "stale",
+          "__KEY": "11",
+          "__STAMP": 3
+        }
+      },
+      "response": {
+        "status": 400,
+        "headers": {
+          "4drest-info": "1.1",
+          "accept-ranges": "bytes",
+          "connection": "close",
+          "content-length": "743",
+          "content-type": "application/json; charset=UTF-8",
+          "date": "Sat, 26 Dec 2026 23:06:42 GMT",
+          "server": "4D/21.0.2"
+        },
+        "body": {
+          "__STATUS": {
+            "status": 2,
+            "statusText": "Stamp has changed",
+            "success": false
+          },
+          "__KEY": "11",
+          "__STAMP": 4,
+          "__TIMESTAMP": "!!2026-12-26!!",
+          "ID": 11,
+          "name": "Evidence probe updated",
+          "email": "evidence@example.test",
+          "active": true,
+          "departmentID": "dept-sales",
+          "__ERROR": [
+            {
+              "message": "指定されたスタンプが、Employeesテーブルのレコード番号4のカレントスタンプと一致しません。",
+              "componentSignature": "dbmg",
+              "errCode": 1263
+            },
+            {
+              "message": "ReferenceServerデータベースのEmployeesテーブルのレコード 4 を保存できません。",
+              "componentSignature": "dbmg",
+              "errCode": 1046
+            },
+            {
+              "message": "データクラス\"Employees\"のエンティティ11番を保存できません。",
+              "componentSignature": "dbmg",
+              "errCode": 1517
+            }
+          ]
+        }
+      }
+    },
+    {
+      "at": "2026-12-26T23:06:42.625Z",
+      "request": {
+        "method": "POST",
+        "path": "/rest/$catalog/mobileCapabilities",
+        "query": {},
+        "headers": {
+          "accept": "application/json",
+          "content-type": "application/json"
+        },
+        "body": []
+      },
+      "response": {
+        "status": 200,
+        "headers": {
+          "4drest-info": "1.1",
+          "accept-ranges": "bytes",
+          "connection": "keep-alive",
+          "content-length": "109",
+          "content-type": "application/json; charset=UTF-8",
+          "date": "Sat, 26 Dec 2026 23:06:42 GMT",
+          "server": "4D/21.0.2"
+        },
+        "body": {
+          "result": {
+            "apiVersion": "1.0.0",
+            "features": [
+              "mobileCapabilities",
+              "pushMobileMutations",
+              "pullMobileChanges"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "at": "2026-12-26T23:06:42.627Z",
+      "request": {
+        "method": "POST",
+        "path": "/rest/Employees/mobileSearch",
+        "query": {},
+        "headers": {
+          "accept": "application/json",
+          "content-type": "application/json"
+        },
+        "body": [
+          "active = true",
+          2
+        ]
+      },
+      "response": {
+        "status": 200,
+        "headers": {
+          "4drest-info": "1.1",
+          "accept-ranges": "bytes",
+          "connection": "keep-alive",
+          "content-length": "678",
+          "content-type": "application/json; charset=UTF-8",
+          "date": "Sat, 26 Dec 2026 23:06:42 GMT",
+          "server": "4D/21.0.2"
+        },
+        "body": {
+          "__DATACLASS": "Employees",
+          "__entityModel": "Employees",
+          "__GlobalStamp": 0,
+          "__COUNT": 3,
+          "__FIRST": 0,
+          "__ENTITIES": [
+            {
+              "__KEY": "1",
+              "__TIMESTAMP": "2026-12-26T22:57:18.020Z",
+              "__STAMP": 1,
+              "ID": 1,
+              "name": "Ada Lovelace",
+              "email": "ada@example.test",
+              "active": true,
+              "departmentID": "dept-sales",
+              "photo": null
+            },
+            {
+              "__KEY": "2",
+              "__TIMESTAMP": "2026-12-26T22:57:18.020Z",
+              "__STAMP": 1,
+              "ID": 2,
+              "name": "Grace Hopper",
+              "email": "grace@example.test",
+              "active": true,
+              "departmentID": "dept-support",
+              "photo": null
+            },
+            {
+              "__KEY": "11",
+              "__TIMESTAMP": "2026-12-26T23:06:42.621Z",
+              "__STAMP": 4,
+              "ID": 11,
+              "name": "Evidence probe updated",
+              "email": "evidence@example.test",
+              "active": true,
+              "departmentID": "dept-sales",
+              "photo": null
+            }
+          ],
+          "__SENT": 3
+        }
+      }
+    },
+    {
+      "at": "2026-12-26T23:06:42.628Z",
+      "request": {
+        "method": "POST",
+        "path": "/rest/Employees(1)/touch",
+        "query": {},
+        "headers": {
+          "accept": "application/json",
+          "content-type": "application/json"
+        },
+        "body": []
+      },
+      "response": {
+        "status": 200,
+        "headers": {
+          "4drest-info": "1.1",
+          "accept-ranges": "bytes",
+          "connection": "keep-alive",
+          "content-length": "364",
+          "content-type": "application/json; charset=UTF-8",
+          "date": "Sat, 26 Dec 2026 23:06:42 GMT",
+          "server": "4D/21.0.2"
+        },
+        "body": {
+          "__THIS": {
+            "__entityModel": "Employees",
+            "__DATACLASS": "Employees",
+            "__KEY": "1",
+            "__TIMESTAMP": "2026-12-26T22:57:18.020Z",
+            "__STAMP": 1,
+            "ID": 1,
+            "name": "Ada Lovelace",
+            "email": "ada@example.test",
+            "active": true,
+            "departmentID": "dept-sales",
+            "photo": null
+          },
+          "result": {
+            "ID": 1,
+            "name": "Ada Lovelace",
+            "email": "ada@example.test",
+            "active": true,
+            "departmentID": "dept-sales",
+            "photo": null
+          }
+        }
+      }
+    },
+    {
+      "at": "2026-12-26T23:06:42.629Z",
+      "request": {
+        "method": "GET",
+        "path": "/rest/Employees",
+        "query": {
+          "$filter": "active = true",
+          "$top": "2",
+          "$method": "entityset"
+        },
+        "headers": {
+          "accept": "application/json"
+        }
+      },
+      "response": {
+        "status": 200,
+        "headers": {
+          "4drest-info": "1.1",
+          "accept-ranges": "bytes",
+          "connection": "keep-alive",
+          "content-length": "559",
+          "content-location": "/rest/Employees/$entityset/98E7E43E8ABD4EE4AC89304FA752F826",
+          "content-type": "application/json; charset=UTF-8",
+          "date": "Sat, 26 Dec 2026 23:06:42 GMT",
+          "server": "4D/21.0.2"
+        },
+        "body": {
+          "__ENTITYSET": "/rest/Employees/$entityset/98E7E43E8ABD4EE4AC89304FA752F826",
+          "__DATACLASS": "Employees",
+          "__entityModel": "Employees",
+          "__GlobalStamp": 0,
+          "__COUNT": 3,
+          "__FIRST": 0,
+          "__ENTITIES": [
+            {
+              "__KEY": "1",
+              "__TIMESTAMP": "2026-12-26T22:57:18.020Z",
+              "__STAMP": 1,
+              "ID": 1,
+              "name": "Ada Lovelace",
+              "email": "ada@example.test",
+              "active": true,
+              "departmentID": "dept-sales",
+              "photo": null
+            },
+            {
+              "__KEY": "2",
+              "__TIMESTAMP": "2026-12-26T22:57:18.020Z",
+              "__STAMP": 1,
+              "ID": 2,
+              "name": "Grace Hopper",
+              "email": "grace@example.test",
+              "active": true,
+              "departmentID": "dept-support",
+              "photo": null
+            }
+          ],
+          "__SENT": 2
+        }
+      }
+    },
+    {
+      "at": "2026-12-26T23:06:42.629Z",
+      "request": {
+        "method": "GET",
+        "path": "/rest/Employees/$entityset/98E7E43E8ABD4EE4AC89304FA752F826",
+        "query": {
+          "$top": "2"
+        },
+        "headers": {
+          "accept": "application/json"
+        }
+      },
+      "response": {
+        "status": 200,
+        "headers": {
+          "4drest-info": "1.1",
+          "accept-ranges": "bytes",
+          "connection": "keep-alive",
+          "content-length": "483",
+          "content-type": "application/json; charset=UTF-8",
+          "date": "Sat, 26 Dec 2026 23:06:42 GMT",
+          "server": "4D/21.0.2"
+        },
+        "body": {
+          "__DATACLASS": "Employees",
+          "__entityModel": "Employees",
+          "__GlobalStamp": 0,
+          "__COUNT": 3,
+          "__FIRST": 0,
+          "__ENTITIES": [
+            {
+              "__KEY": "1",
+              "__TIMESTAMP": "2026-12-26T22:57:18.020Z",
+              "__STAMP": 1,
+              "ID": 1,
+              "name": "Ada Lovelace",
+              "email": "ada@example.test",
+              "active": true,
+              "departmentID": "dept-sales",
+              "photo": null
+            },
+            {
+              "__KEY": "2",
+              "__TIMESTAMP": "2026-12-26T22:57:18.020Z",
+              "__STAMP": 1,
+              "ID": 2,
+              "name": "Grace Hopper",
+              "email": "grace@example.test",
+              "active": true,
+              "departmentID": "dept-support",
+              "photo": null
+            }
+          ],
+          "__SENT": 2
+        }
+      }
+    },
+    {
+      "at": "2026-12-26T23:06:42.630Z",
+      "request": {
+        "method": "POST",
+        "path": "/rest/$entityset/$release",
+        "query": {},
+        "headers": {
+          "accept": "application/json",
+          "content-type": "application/json"
+        },
+        "body": [
+          "98E7E43E8ABD4EE4AC89304FA752F826"
+        ]
+      },
+      "response": {
+        "status": 200,
+        "headers": {
+          "4drest-info": "1.1",
+          "accept-ranges": "bytes",
+          "connection": "keep-alive",
+          "content-length": "52",
+          "content-type": "application/json; charset=UTF-8",
+          "date": "Sat, 26 Dec 2026 23:06:42 GMT",
+          "server": "4D/21.0.2"
+        },
+        "body": {
+          "ok": true,
+          "__WEBFORM": {
+            "__PRIVILEGES": {
+              "stamp": 1
+            }
+          }
+        }
+      }
+    },
+    {
+      "at": "2026-12-26T23:06:42.631Z",
+      "request": {
+        "method": "POST",
+        "path": "/rest/Employees(11)",
+        "query": {
+          "$method": "delete"
+        },
+        "headers": {
+          "accept": "application/json"
+        }
+      },
+      "response": {
+        "status": 200,
+        "headers": {
+          "4drest-info": "1.1",
+          "accept-ranges": "bytes",
+          "connection": "keep-alive",
+          "content-length": "52",
+          "content-type": "application/json; charset=UTF-8",
+          "date": "Sat, 26 Dec 2026 23:06:42 GMT",
+          "server": "4D/21.0.2"
+        },
+        "body": {
+          "ok": true,
+          "__WEBFORM": {
+            "__PRIVILEGES": {
+              "stamp": 1
+            }
+          }
+        }
+      }
+    },
+    {
+      "at": "2026-12-26T23:06:42.632Z",
+      "request": {
+        "method": "GET",
+        "path": "/rest/Employees(11)",
+        "query": {},
+        "headers": {
+          "accept": "application/json"
+        }
+      },
+      "response": {
+        "status": 404,
+        "headers": {
+          "4drest-info": "1.1",
+          "accept-ranges": "bytes",
+          "connection": "close",
+          "content-length": "174",
+          "content-type": "application/json; charset=UTF-8",
+          "date": "Sat, 26 Dec 2026 23:06:42 GMT",
+          "server": "4D/21.0.2"
+        },
+        "body": {
+          "__ERROR": [
+            {
+              "message": "キー\"11\"を持つエンティティがデータクラス\"Employees\"内に見つかりません。",
+              "componentSignature": "dbmg",
+              "errCode": 1542
+            }
+          ]
+        }
+      }
+    },
+    {
+      "at": "2026-12-26T23:06:42.678Z",
+      "request": {
+        "method": "POST",
+        "path": "/rest/$catalog/authentify",
+        "query": {},
+        "headers": {
+          "accept": "application/json",
+          "content-type": "application/json"
+        },
+        "body": [
+          {
+            "name": "staff",
+            "password": "REDACTED"
+          }
+        ]
+      },
+      "response": {
+        "status": 200,
+        "headers": {
+          "4drest-info": "1.1",
+          "accept-ranges": "bytes",
+          "connection": "keep-alive",
+          "content-length": "79",
+          "content-type": "application/json; charset=UTF-8",
+          "date": "Sat, 26 Dec 2026 23:06:42 GMT",
+          "server": "4D/21.0.2"
+        },
+        "body": {
+          "result": {
+            "success": true,
+            "userId": "2",
+            "username": "staff",
+            "privilege": "staff"
+          }
+        }
+      }
+    },
+    {
+      "at": "2026-12-26T23:06:42.679Z",
+      "request": {
+        "method": "GET",
+        "path": "/rest/Employees",
+        "query": {
+          "$top": "1"
+        },
+        "headers": {
+          "accept": "application/json"
+        }
+      },
+      "response": {
+        "status": 200,
+        "headers": {
+          "4drest-info": "1.1",
+          "accept-ranges": "bytes",
+          "connection": "keep-alive",
+          "content-length": "301",
+          "content-type": "application/json; charset=UTF-8",
+          "date": "Sat, 26 Dec 2026 23:06:42 GMT",
+          "server": "4D/21.0.2"
+        },
+        "body": {
+          "__DATACLASS": "Employees",
+          "__entityModel": "Employees",
+          "__GlobalStamp": 0,
+          "__COUNT": 3,
+          "__FIRST": 0,
+          "__ENTITIES": [
+            {
+              "__KEY": "1",
+              "__TIMESTAMP": "2026-12-26T22:57:18.020Z",
+              "__STAMP": 1,
+              "ID": 1,
+              "name": "Ada Lovelace",
+              "email": "ada@example.test",
+              "active": true,
+              "departmentID": "dept-sales",
+              "photo": null
+            }
+          ],
+          "__SENT": 1
+        }
+      }
+    },
+    {
+      "at": "2026-12-26T23:06:42.680Z",
+      "request": {
+        "method": "POST",
+        "path": "/rest/Employees",
+        "query": {
+          "$method": "update"
+        },
+        "headers": {
+          "accept": "application/json",
+          "content-type": "application/json"
+        },
+        "body": {
+          "name": "Evidence denied",
+          "email": "e@example.test",
+          "active": true,
+          "departmentID": "dept-sales"
+        }
+      },
+      "response": {
+        "status": 401,
+        "headers": {
+          "4drest-info": "1.1",
+          "accept-ranges": "bytes",
+          "connection": "keep-alive",
+          "content-length": "136",
+          "content-type": "application/json; charset=UTF-8",
+          "date": "Sat, 26 Dec 2026 23:06:42 GMT",
+          "server": "4D/21.0.2"
+        },
+        "body": {
+          "__ERROR": [
+            {
+              "message": "データクラス Employees の作成権限がありません。",
+              "componentSignature": "dbmg",
+              "errCode": 1559
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

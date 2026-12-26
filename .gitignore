@@ -8,3 +8,4 @@ reference_server/Data/
 reference_server/userPreferences.*/
 reference_server/Project/DerivedData/
 *.log
+reference_server/WebFolder/

@@ -1,0 +1,4 @@
+{
+	"$comment": "Reference project used to verify the 4D NativeScript SDK against a real local 4D web server.",
+	"compatibilityVersion": 1900
+}
